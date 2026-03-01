@@ -1,0 +1,313 @@
+:root{
+  --bg:#0b1020;
+  --panel:#0f1730;
+  --panel2:#0c142a;
+  --text:#e7ecff;
+  --muted:#aab3d6;
+  --border:rgba(255,255,255,0.08);
+  --accent:#6aa6ff;
+  --accent2: rgba(106,166,255,0.12);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto}
+
+.app{display:grid;grid-template-columns:320px 1fr;height:100vh}
+
+.sidebar{
+  border-right:1px solid var(--border);
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  padding:14px;display:flex;flex-direction:column;gap:12px
+}
+
+.brandRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.brand{font-weight:800;font-size:18px}
+
+.actions{display:grid;gap:8px}
+
+button{
+  background:rgba(255,255,255,0.06);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:10px;border-radius:10px;cursor:pointer
+}
+button:hover{border-color:rgba(255,255,255,0.16)}
+button.ghost{background:transparent;border:none;padding:6px 8px;opacity:.9}
+button.ghost:hover{opacity:1}
+
+.tree{overflow:auto;padding-right:6px}
+
+/* ===== Sidebar rows (indent whole box) ===== */
+.row{
+  position:relative;
+  display:flex;align-items:center;gap:8px;
+  padding:8px 8px;border-radius:10px;
+  cursor:pointer;user-select:none;
+  border: 1px solid transparent;
+  background: transparent;
+}
+.row:hover{background:rgba(255,255,255,0.04)}
+.row.selected{background:var(--accent2);border:1px solid rgba(106,166,255,0.22)}
+.row.dragOver{
+  outline: 1px dashed rgba(106,166,255,0.6);
+  background: rgba(106,166,255,0.08);
+}
+.row.dragging{opacity:.55}
+
+.icon{width:18px;text-align:center}
+.title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+
+/* contenteditable title in sidebar */
+.titleEdit{
+  outline:none;
+  border:none;
+  background:transparent;
+  color:var(--text);
+  padding: 2px 4px;
+  border-radius: 8px;
+  min-width: 0;
+}
+.titleEdit:focus{
+  box-shadow: 0 0 0 2px rgba(106,166,255,0.22);
+  background: rgba(106,166,255,0.05);
+}
+
+/* sidebar row actions */
+.rowActions{
+  display:flex;gap:6px;
+  opacity:0;transition:opacity .12s ease;
+}
+.row:hover .rowActions,
+.row.selected .rowActions{opacity:1}
+.rowActions button{padding:6px 8px;border-radius:8px;font-size:12px}
+
+/* ===== Main ===== */
+.main{padding:18px;overflow:auto}
+.panel{max-width:980px;margin:0 auto}
+
+.pageHeader{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom: 10px;
+}
+
+.titleInput{
+  width:100%;font-size:28px;font-weight:800;
+  background:transparent;color:var(--text);
+  border:none;outline:none;padding:6px 0
+}
+
+.toolbar{display:flex;gap:10px;margin:12px 0 18px;flex-wrap:wrap}
+
+.metaLine{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+/* ===== Cards / table reused by dashboard ===== */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 18px}
+.card{border:1px solid var(--border);background:rgba(255,255,255,0.03);border-radius:14px;padding:14px}
+.cardKicker{color:var(--muted);font-size:12px}
+.cardValue{font-size:28px;font-weight:900;margin-top:4px}
+
+.barWrap{
+  position:relative;height:16px;border-radius:999px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,0.03);overflow:hidden;margin:8px 0 18px
+}
+.bar{height:100%;background:var(--accent)}
+.barLabel{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:12px;font-weight:900;color:#00112c;mix-blend-mode:screen
+}
+
+.table{border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.tHead,.tRow{display:grid;grid-template-columns:1fr 120px 120px;gap:10px;padding:12px 14px}
+.tHead{background:rgba(255,255,255,0.05);color:var(--muted);font-size:12px}
+.tRow{border-top:1px solid var(--border)}
+
+/* ===== Checklist Outliner ===== */
+.clList { display:flex; flex-direction:column; gap:8px; margin-top: 12px; }
+
+.clRow {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.03);
+  padding: 10px 10px;
+  display:grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: start;
+}
+
+.clRow.clDone{
+  background: rgba(106,166,255,0.04);
+  border-color: rgba(106,166,255,0.16);
+}
+.clRow.clDone .clTextEdit{
+  text-decoration: line-through;
+  opacity: .72;
+}
+.clRow.clHeading{
+  background: rgba(106,166,255,0.08);
+}
+
+.clLeft {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding-top: 2px;
+}
+
+.chev {
+  width: 28px;height: 28px;display:grid;place-items:center;
+  border-radius: 10px;border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  cursor: pointer;user-select: none;
+}
+.chev:hover { border-color: rgba(255,255,255,0.16); }
+
+.dragHandle {
+  width: 28px;height: 28px;display:grid;place-items:center;
+  border-radius: 10px;border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  cursor: grab;user-select:none;
+}
+.dragHandle:active { cursor: grabbing; }
+
+.clMain { display:flex;flex-direction:column;gap: 6px;min-width: 0; }
+
+.clTextEdit {
+  outline: none;border: none;background: transparent;
+  color: var(--text);
+  font-size: 15px;line-height: 1.35;
+  padding: 4px 6px;border-radius: 10px;
+  min-height: 22px;
+  word-break: break-word;
+}
+.clHeading .clTextEdit{ font-weight: 900;font-size: 16px; }
+
+.clTextEdit:focus{
+  box-shadow: 0 0 0 2px rgba(106,166,255,0.22);
+  background: rgba(106,166,255,0.05);
+}
+
+.clSub {
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  color: var(--muted);font-size: 12px;padding-left: 6px;
+}
+
+.priority {
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.smallBtn{
+  padding: 6px 8px;border-radius: 10px;font-size: 12px;
+}
+
+.clActions{
+  display:flex;gap:8px;align-items:center;padding-top: 2px;
+}
+
+/* Drag UX: insertion line */
+.insertLine {
+  position:absolute;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events:none;
+}
+.clRow.showLineTop .insertLine { top: -1px; opacity: 1; }
+.clRow.showLineBottom .insertLine { bottom: -1px; opacity: 1; }
+
+.clRow.dragging { opacity: .55; }
+
+/* ===== Dashboard modules ===== */
+.modGrid{
+  display:grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+.mod{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  border-radius: 14px;
+  padding: 12px;
+  position: relative;
+}
+.modHeader{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom: 10px;
+}
+.modTitle{
+  font-weight: 800;
+  min-width: 0;
+  flex: 1;
+}
+.modHandle{
+  width: 28px;height: 28px;display:grid;place-items:center;
+  border-radius: 10px;border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  cursor: grab;user-select:none;
+}
+.modHandle:active{cursor:grabbing}
+.mod.dragOver{
+  outline: 1px dashed rgba(106,166,255,0.6);
+  background: rgba(106,166,255,0.08);
+}
+.modTools{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+/* ===== Settings page ===== */
+.settingsCard{
+  border:1px solid var(--border);
+  border-radius:14px;
+  background: rgba(255,255,255,0.03);
+  padding:14px;
+  margin-top: 12px;
+}
+.settingsRow{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background: rgba(255,255,255,0.03);
+  margin-top: 12px;
+}
+.settingsRow label{ color: var(--muted); font-size: 12px; width: 120px; }
+.settingsRow select{
+  flex:1;
+  border:1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px;
+}
